@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protected Material Registry | ProvenanceGate</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #090909;
+            color: #f5f5f5;
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        nav {
+            height: 75px;
+            padding: 0 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #252525;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #e34b4b;
+        }
+
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 55px auto;
+            padding: 0 25px;
+        }
+
+        .heading {
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .card {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 13px;
+            padding: 30px;
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            color: #bbb;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            background: #090909;
+            color: white;
+            border: 1px solid #333;
+            border-radius: 7px;
+            padding: 13px;
+            margin-bottom: 22px;
+            font-family: inherit;
+        }
+
+        input[type="file"] {
+            cursor: pointer;
+        }
+
+        button {
+            background: #e34b4b;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 13px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c93838;
+        }
+
+        .notice {
+            color: #999;
+            font-size: 12px;
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #123323;
+            color: #67d99b;
+        }
+
+        .error {
+            background: #3b1919;
+            color: #ff8585;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 16px 12px;
+            text-align: left;
+            border-bottom: 1px solid #292929;
+            font-size: 13px;
+        }
+
+        th {
+            color: #999;
+            font-weight: 500;
+        }
+
+        td {
+            color: #ddd;
+        }
+
+        .hash {
+            color: #999;
+            font-family: monospace;
+            font-size: 11px;
+            word-break: break-all;
+        }
+
+        .empty {
+            color: #888;
+            text-align: center;
+            padding: 30px;
+        }
+
+        @media(max-width: 650px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 12px;
+            }
+
+            .heading h1 {
+                font-size: 29px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Provenance<span>Gate</span></div>
+
+    <div>
+        <a href="{{ url_for('dashboard.index') }}">Dashboard</a>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>Protected Material Registry</h1>
+        <p>Register protected media fingerprints for exact-match verification.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="card">
+
+        <h2>Register Protected Material</h2>
+
+        <form method="POST"
+              action="{{ url_for('owner.protected_materials') }}"
+              enctype="multipart/form-data">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="label">Material Name</label>
+
+            <input
+                type="text"
+                id="label"
+                name="label"
+                placeholder="Example: Company Logo"
+                maxlength="255"
+                required
+            >
+
+            <label for="protected_file">Select Protected Media</label>
+
+            <input
+                type="file"
+                id="protected_file"
+                name="protected_file"
+                accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.webm,.mp3,.wav,.ogg,.m4a"
+                required
+            >
+
+            <button type="submit">
+                Register Protected Material
+            </button>
+
+            <p class="notice">
+                Only the SHA-256 fingerprint and material details are stored.
+                The original uploaded media is not saved by this registration route.
+            </p>
+
+        </form>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Registered Materials</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Material Name</th>
+                        <th>Media Type</th>
+                        <th>SHA-256 Fingerprint</th>
+                        <th>Registered Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for material in materials %}
+
+                    <tr>
+                        <td>{{ material.label }}</td>
+
+                        <td>{{ material.media_type }}</td>
+
+                        <td class="hash">
+                            {{ material.sha256 }}
+                        </td>
+
+                        <td>
+                            {{ material.created_at.strftime('%d %b %Y') if material.created_at else 'N/A' }}
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="empty">
+                            No protected materials registered yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

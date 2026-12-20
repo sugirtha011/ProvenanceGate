@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ProvenanceGate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #090909;
+            color: #f5f5f5;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        nav {
+            height: 75px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #252525;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #ed4545;
+        }
+
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 25px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-bottom: 35px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .stat-card p {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            font-size: 32px;
+            margin-top: 12px;
+        }
+
+        .go { color: #48c78e; }
+        .flag { color: #e9ae43; }
+        .block { color: #ed4545; }
+
+        /* LAST SCAN SECTION */
+
+        .last-scan {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .last-scan h2 {
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .scan-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .detail-item p {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .detail-item h3 {
+            font-size: 15px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* DECISION BADGES */
+
+        .decision {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .decision.accept {
+            background: #123c2b;
+            color: #48c78e;
+        }
+
+        .decision.flag {
+            background: #493716;
+            color: #e9ae43;
+        }
+
+        .decision.block {
+            background: #491b1b;
+            color: #ed4545;
+        }
+
+        .no-scan {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* DECISION GUIDE */
+
+        .decision-guide {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .decision-guide h2 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .guide-subtitle {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .guide-card {
+            background: #171717;
+            border: 1px solid #303030;
+            border-radius: 9px;
+            padding: 20px;
+        }
+
+        .guide-card p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 14px;
+        }
+
+        .guide-card h3 {
+            font-size: 15px;
+        }
+
+        .guide-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            margin-right: 7px;
+        }
+
+        .green-dot { background: #48c78e; }
+        .yellow-dot { background: #e9ae43; }
+        .red-dot { background: #ed4545; }
+
+        /* ACTION BUTTONS */
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .scan-button {
+            display: inline-block;
+            background: #ed4545;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .scan-button:hover {
+            background: #d93636;
+        }
+
+        .history-button {
+            background: #171717;
+            border: 1px solid #444;
+        }
+
+        .history-button:hover {
+            background: #292929;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 750px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .scan-details,
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 0 20px;
+            }
+
+            nav a {
+                margin-left: 10px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Provenance<span>Gate</span></div>
+
+    <div>
+        <a href="{{ url_for('dashboard.index') }}">Dashboard</a>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main>
+
+    <h1>Welcome to your Dashboard</h1>
+
+    <p class="subtitle">
+        Monitor your media verification activity.
+    </p>
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Total Scans</p>
+            <h2>{{ total_scans }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Approved (ACCEPT)</p>
+            <h2 class="go">{{ go_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Flagged</p>
+            <h2 class="flag">{{ flag_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Blocked</p>
+            <h2 class="block">{{ block_count }}</h2>
+        </div>
+
+    </div>
+
+    <!-- LAST SCAN INFORMATION -->
+
+    <div class="last-scan">
+
+        <h2>Last Scan Information</h2>
+
+        {% if last_scan %}
+
+        {% set decision = last_scan.final_decision or "UNKNOWN" %}
+
+        <div class="scan-details">
+
+            <div class="detail-item">
+                <p>File Name</p>
+                <h3>{{ last_scan.filename or "Unknown file" }}</h3>
+            </div>
+
+            <div class="detail-item">
+                <p>Scan Date & Time</p>
+                <h3>
+                    {{ last_scan.created_at.strftime('%d-%m-%Y %I:%M %p') if last_scan.created_at else "N/A" }}
+                </h3>
+            </div>
+
+            <div class="detail-item">
+                <p>Final Decision</p>
+
+                <h3>
+                    {% if decision in ["GO", "ACCEPT"] %}
+                        <span class="decision accept">ACCEPT</span>
+                    {% elif decision == "FLAG" %}
+                        <span class="decision flag">FLAG</span>
+                    {% elif decision == "BLOCK" %}
+                        <span class="decision block">BLOCK</span>
+                    {% else %}
+                        <span>{{ decision }}</span>
+                    {% endif %}
+                </h3>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p class="no-scan">
+            No scans available yet. Upload your first media file to get started.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- DECISION GUIDE -->
+
+    <div class="decision-guide">
+
+        <h2>Decision Guide</h2>
+
+        <p class="guide-subtitle">
+            Understand the results of your media verification.
+        </p>
+
+        <div class="guide-grid">
+
+            <div class="guide-card">
+                <h3>
+                    <span class="guide-dot green-dot"></span>
+                    <span class="decision accept">ACCEPT</span>
+                </h3>
+
+                <p>
+                    No significant copyright or trademark risk was detected
+                    by the current checks. The media can proceed for publishing.
+                </p>
+            </div>
+
+            <div class="guide-card">
+                <h3>
+                    <span class="guide-dot yellow-dot"></span>
+                    <span class="decision flag">FLAG</span>
+                </h3>
+
+                <p>
+                    Potential copyright, trademark or logo-related risk was
+                    detected. Further verification is recommended.
+                </p>
+            </div>
+
+            <div class="guide-card">
+                <h3>
+                    <span class="guide-dot red-dot"></span>
+                    <span class="decision block">BLOCK</span>
+                </h3>
+
+                <p>
+                    An exact match with protected reference media was detected.
+                    Publishing should be blocked.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+
+    <div class="actions">
+
+        <a href="{{ url_for('analysis.scan') }}"
+           class="scan-button">
+            + New Media Scan
+        </a>
+
+        <a href="{{ url_for('dashboard.history') }}"
+           class="scan-button history-button">
+            Scan History
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

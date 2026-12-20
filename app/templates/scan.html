@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Analysis | ProvenanceGate</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #09090b;
+            color: #f5f5f5;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        nav {
+            min-height: 75px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #292929;
+            background: #090909;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #ed4545;
+        }
+
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 55px auto;
+            padding: 0 25px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #999;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .section-label {
+            color: #ed4545;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        /* FLASH MESSAGES */
+
+        .flash-message {
+            padding: 14px 17px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .flash-message.success {
+            background: #10251c;
+            border: 1px solid #286b49;
+            color: #65d69a;
+        }
+
+        .flash-message.error {
+            background: #2b1111;
+            border: 1px solid #793333;
+            color: #ff8585;
+        }
+
+        /* UPLOAD CARD */
+
+        .upload-card {
+            background: #111113;
+            border: 1px solid #292929;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 35px;
+        }
+
+        .upload-area {
+            border: 2px dashed #444;
+            border-radius: 13px;
+            padding: 55px 20px;
+            text-align: center;
+            background: #0c0c0e;
+            transition: 0.25s;
+        }
+
+        .upload-area.dragover {
+            border-color: #ed4545;
+            background: #1b1010;
+        }
+
+        .upload-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 18px;
+            background: #251313;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 22px;
+            font-size: 35px;
+        }
+
+        .upload-area h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .file-label {
+            display: inline-block;
+            padding: 12px 23px;
+            border: 1px solid #555;
+            border-radius: 7px;
+            color: #eee;
+            background: #191919;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .file-label:hover {
+            background: #292929;
+            border-color: #ed4545;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .selected-file {
+            color: #65d69a;
+            font-size: 13px;
+            margin-top: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        .upload-button {
+            display: block;
+            margin: 25px auto 0;
+            background: #ed4545;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .upload-button:hover {
+            background: #d93636;
+            transform: translateY(-2px);
+        }
+
+        .upload-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .formats {
+            color: #777;
+            font-size: 12px;
+            margin-top: 22px;
+            line-height: 1.8;
+        }
+
+        /* FEATURE CARDS */
+
+        .features-heading {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .features-subtitle {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .checks {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-bottom: 30px;
+        }
+
+        .check-card {
+            background: #131315;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 23px;
+            transition: 0.2s;
+        }
+
+        .check-card:hover {
+            border-color: #733333;
+            transform: translateY(-3px);
+        }
+
+        .check-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 10px;
+            background: #291313;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            margin-bottom: 17px;
+        }
+
+        .check-card h3 {
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .check-card p {
+            font-size: 12px;
+            color: #929292;
+            line-height: 1.8;
+        }
+
+        /* PRIVACY NOTICE */
+
+        .notice {
+            background: #111113;
+            border: 1px solid #292929;
+            border-radius: 10px;
+            padding: 18px 20px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .notice-icon {
+            font-size: 22px;
+        }
+
+        .notice h3 {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .notice p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* ANALYSIS RESULT */
+
+        .result-card {
+            margin-top: 30px;
+            background: #141414;
+            border: 1px solid #333;
+            border-radius: 13px;
+            padding: 25px;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .result-header h2 {
+            font-size: 21px;
+        }
+
+        .status {
+            padding: 8px 17px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .status.ACCEPT {
+            color: #65d69a;
+            background: #10251c;
+            border: 1px solid #286b49;
+        }
+
+        .status.FLAG {
+            color: #ffc66d;
+            background: #30220e;
+            border: 1px solid #85601f;
+        }
+
+        .status.BLOCK {
+            color: #ff8585;
+            background: #2b1111;
+            border: 1px solid #793333;
+        }
+
+        .status.UNKNOWN {
+            color: #b8b8b8;
+            background: #242424;
+            border: 1px solid #555;
+        }
+
+        .result-section {
+            border-top: 1px solid #303030;
+            padding-top: 18px;
+            margin-top: 18px;
+        }
+
+        .result-section h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .result-section p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .report {
+            background: #0b0b0b;
+            border: 1px solid #292929;
+            padding: 16px;
+            border-radius: 8px;
+            color: #c5c5c5;
+            font-size: 13px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .metric {
+            display: inline-block;
+            background: #202020;
+            border: 1px solid #333;
+            border-radius: 7px;
+            padding: 12px 16px;
+            margin: 5px 5px 5px 0;
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 19px;
+            margin-top: 5px;
+        }
+
+        .metric span {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .result-note {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 750px) {
+            .checks {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .upload-card {
+                padding: 18px;
+            }
+
+            nav {
+                padding: 0 20px;
+            }
+
+            nav a {
+                margin-left: 10px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .upload-area {
+                padding: 35px 12px;
+            }
+
+            .upload-area h2 {
+                font-size: 18px;
+            }
+
+            .result-card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Provenance<span>Gate</span></div>
+
+    <div>
+        {% if current_user.role == "owner" %}
+            <a href="{{ url_for('owner.dashboard') }}">Owner Dashboard</a>
+        {% else %}
+            <a href="{{ url_for('dashboard.index') }}">Dashboard</a>
+        {% endif %}
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main>
+
+    <div class="page-heading">
+        <p class="section-label">CONTENT RIGHTS PROTECTION</p>
+        <h1>Media Analysis</h1>
+        <p class="subtitle">
+            Verify your media before publishing it.
+            Detect potential rights risks with ProvenanceGate.
+        </p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- UPLOAD SECTION -->
+
+    <div class="upload-card">
+
+        <div class="upload-area" id="uploadArea">
+
+            <div class="upload-icon">📁</div>
+
+            <h2>Upload your media file</h2>
+
+            <p>
+                Drag and drop your file here or browse your device.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('analysis.scan') }}"
+                  enctype="multipart/form-data">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <input
+                    type="file"
+                    id="mediaFile"
+                    name="media_file"
+                    accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.webm"
+                    required
+                >
+
+                <label for="mediaFile" class="file-label">
+                    Choose Media File
+                </label>
+
+                <div class="selected-file" id="selectedFile">
+                    No file selected
+                </div>
+
+                <button type="submit"
+                        class="upload-button"
+                        id="uploadButton">
+                    Upload & Verify Media
+                </button>
+
+            </form>
+
+            <div class="formats">
+                Supported formats: JPG, JPEG, PNG, WEBP, GIF, MP4, WEBM
+                <br>
+                Maximum file size is determined by the server upload limit.
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- WHAT WE CHECK -->
+
+    <div class="features-heading">
+        What ProvenanceGate Checks
+    </div>
+
+    <p class="features-subtitle">
+        Three dimensions of media verification.
+    </p>
+
+    <div class="checks">
+
+        <div class="check-card">
+            <div class="check-icon">🔍</div>
+
+            <h3>01. Provenance & Integrity</h3>
+
+            <p>
+                Examine available file information and cryptographic
+                fingerprints to identify exact reference matches.
+            </p>
+        </div>
+
+        <div class="check-card">
+            <div class="check-icon">™️</div>
+
+            <h3>02. Rights Exposure</h3>
+
+            <p>
+                Detect potential logos, extracted brand text and
+                similarities with registered protected materials.
+            </p>
+        </div>
+
+        <div class="check-card">
+            <div class="check-icon">🛡️</div>
+
+            <h3>03. Deployment Readiness</h3>
+
+            <p>
+                Evaluate supported media formats and analysis results
+                against the current verification rules.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- PRIVACY NOTICE -->
+
+    <div class="notice">
+
+        <div class="notice-icon">🔒</div>
+
+        <div>
+            <h3>Media Privacy & Protection</h3>
+
+            <p>
+                Uploaded media is analyzed for verification purposes.
+                It is not automatically added to model-training datasets.
+                Any future training use requires separate consent.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- ANALYSIS RESULT -->
+
+    {% if scan %}
+
+    {% set raw_decision = scan.final_decision or "UNKNOWN" %}
+
+    {% if raw_decision in ["GO", "ACCEPT"] %}
+        {% set decision = "ACCEPT" %}
+    {% elif raw_decision == "FLAG" %}
+        {% set decision = "FLAG" %}
+    {% elif raw_decision == "BLOCK" %}
+        {% set decision = "BLOCK" %}
+    {% else %}
+        {% set decision = "UNKNOWN" %}
+    {% endif %}
+
+    <div class="result-card">
+
+        <div class="result-header">
+            <h2>Media Verification Result</h2>
+            <span class="status {{ decision }}">{{ decision }}</span>
+        </div>
+
+        <div class="result-section">
+            <h3>Uploaded File</h3>
+            <p>Filename: {{ scan.filename }}</p>
+            <p>Media type: {{ scan.media_type }}</p>
+            <p>File size: {{ scan.file_size }} bytes</p>
+        </div>
+
+        <div class="result-section">
+            <h3>Analysis Metrics</h3>
+
+            <div class="metric">
+                <span>Logo detection confidence</span>
+                <strong>{{ "%.1f"|format((scan.confidence or 0) * 100) }}%</strong>
+            </div>
+
+            <div class="metric">
+                <span>Provenance score</span>
+                <strong>{{ scan.provenance_score or 0 }}</strong>
+            </div>
+
+            <div class="metric">
+                <span>Rights exposure score</span>
+                <strong>{{ scan.rights_score or 0 }}</strong>
+            </div>
+
+            <div class="metric">
+                <span>Deployment readiness</span>
+                <strong>{{ scan.readiness_score or 0 }}</strong>
+            </div>
+        </div>
+
+        <div class="result-section">
+            <h3>Why did this result occur?</h3>
+
+            <div class="report">{{ scan.full_report or "No detailed evidence was recorded." }}</div>
+        </div>
+
+        <p class="result-note">
+
+            {% if decision == "FLAG" %}
+
+                Potential rights exposure was detected.
+                A logo detection alone does not prove trademark infringement.
+                Further verification is recommended.
+
+            {% elif decision == "BLOCK" %}
+
+                An exact match was found in the protected-material registry.
+                Publishing should be blocked.
+
+            {% elif decision == "ACCEPT" %}
+
+                No known rights issue was detected by the checks currently
+                implemented. This does not guarantee that the media is
+                legally safe.
+
+            {% else %}
+
+                The final decision is unavailable. Please check the analysis
+                report before proceeding.
+
+            {% endif %}
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</main>
+
+<script>
+    const mediaFile = document.getElementById("mediaFile");
+    const selectedFile = document.getElementById("selectedFile");
+    const uploadArea = document.getElementById("uploadArea");
+    const uploadButton = document.getElementById("uploadButton");
+
+    mediaFile.addEventListener("change", function () {
+
+        if (this.files.length > 0) {
+            selectedFile.textContent = "Selected: " + this.files[0].name;
+            selectedFile.style.color = "#65d69a";
+        } else {
+            selectedFile.textContent = "No file selected";
+        }
+
+    });
+
+    uploadArea.addEventListener("dragover", function (event) {
+        event.preventDefault();
+        uploadArea.classList.add("dragover");
+    });
+
+    uploadArea.addEventListener("dragleave", function () {
+        uploadArea.classList.remove("dragover");
+    });
+
+    uploadArea.addEventListener("drop", function (event) {
+
+        event.preventDefault();
+        uploadArea.classList.remove("dragover");
+
+        if (event.dataTransfer.files.length > 0) {
+
+            const file = event.dataTransfer.files[0];
+
+            const allowedExtensions = [
+                "jpg", "jpeg", "png", "webp", "gif",
+                "mp4", "webm"
+            ];
+
+            const extension = file.name.split(".").pop().toLowerCase();
+
+            if (!allowedExtensions.includes(extension)) {
+                selectedFile.textContent =
+                    "Unsupported file format. Please choose an image or video.";
+                selectedFile.style.color = "#ff8585";
+                return;
+            }
+
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(file);
+            mediaFile.files = dataTransfer.files;
+
+            selectedFile.textContent = "Selected: " + file.name;
+            selectedFile.style.color = "#65d69a";
+        }
+
+    });
+
+    mediaFile.form.addEventListener("submit", function () {
+        uploadButton.disabled = true;
+        uploadButton.textContent = "Analyzing Media...";
+    });
+</script>
+
+</body>
+</html>

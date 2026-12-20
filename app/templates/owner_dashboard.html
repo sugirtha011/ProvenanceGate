@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard | ProvenanceGate</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #090909;
+            color: #f5f5f5;
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        nav {
+            min-height: 75px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #262626;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #e34b4b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            margin-bottom: 9px;
+        }
+
+        .header p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .owner-badge {
+            border: 1px solid #673030;
+            color: #f08080;
+            background: #251313;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 25px;
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: #555;
+            transform: translateY(-2px);
+        }
+
+        .stat-card p {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card h2 {
+            font-size: 32px;
+        }
+
+        .go { color: #4cc99a; }
+        .flag { color: #e9b34e; }
+        .block { color: #ef5555; }
+
+        .section {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .section-header h2 {
+            font-size: 18px;
+        }
+
+        .section-header a {
+            color: #e76a6a;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 16px 12px;
+            text-align: left;
+            border-bottom: 1px solid #292929;
+            font-size: 13px;
+        }
+
+        th {
+            color: #999;
+            font-weight: 500;
+        }
+
+        td {
+            color: #ddd;
+        }
+
+        .filename {
+            font-weight: 600;
+            overflow-wrap: anywhere;
+            max-width: 220px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status.ACCEPT {
+            color: #4cc99a;
+            background: #10251c;
+            border: 1px solid #286b49;
+        }
+
+        .status.FLAG {
+            color: #e9b34e;
+            background: #30220e;
+            border: 1px solid #85601f;
+        }
+
+        .status.BLOCK {
+            color: #ef5555;
+            background: #2b1111;
+            border: 1px solid #793333;
+        }
+
+        .status.UNKNOWN {
+            color: #aaa;
+            background: #242424;
+            border: 1px solid #555;
+        }
+
+        .empty {
+            text-align: center;
+            color: #888;
+            padding: 30px;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .quick-link {
+            background: #151515;
+            border: 1px solid #303030;
+            border-radius: 9px;
+            padding: 20px;
+            color: white;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .quick-link:hover {
+            border-color: #e34b4b;
+            transform: translateY(-2px);
+        }
+
+        .quick-link h3 {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .quick-link p {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .decision-guide {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .guide-item {
+            background: #151515;
+            border: 1px solid #303030;
+            border-radius: 9px;
+            padding: 18px;
+        }
+
+        .guide-item h3 {
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .guide-item p {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .guide-accept { color: #4cc99a; }
+        .guide-flag { color: #e9b34e; }
+        .guide-block { color: #ef5555; }
+
+        .note {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 18px;
+        }
+
+        footer {
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            padding: 30px;
+            border-top: 1px solid #222;
+        }
+
+        @media(max-width: 750px) {
+            .stats,
+            .quick-links,
+            .decision-guide {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media(max-width: 480px) {
+            nav {
+                padding: 15px 18px;
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .stats,
+            .quick-links,
+            .decision-guide {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 29px;
+            }
+
+            .section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Provenance<span>Gate</span></div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('owner.dashboard') }}">Owner Dashboard</a>
+        <a href="{{ url_for('owner.submissions') }}">All Submissions</a>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="header">
+        <div>
+            <h1>Owner Dashboard</h1>
+            <p>Monitor user uploads and automated media verification decisions.</p>
+        </div>
+
+        <div class="owner-badge">OWNER ACCESS</div>
+    </div>
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Registered Users</p>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Media Uploads</p>
+            <h2>{{ total_scans }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>ACCEPTED Media</p>
+            <h2 class="go">{{ accept_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>FLAGGED Media</p>
+            <h2 class="flag">{{ flag_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>BLOCKED Media</p>
+            <h2 class="block">{{ block_count }}</h2>
+        </div>
+
+    </section>
+
+    <!-- RECENT USER UPLOADS -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>Recent User Uploads</h2>
+
+            <a href="{{ url_for('owner.submissions') }}">
+                View All Submissions →
+            </a>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Filename</th>
+                        <th>User ID</th>
+                        <th>Media Type</th>
+                        <th>File Size</th>
+                        <th>Decision</th>
+                        <th>Upload Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for scan in recent_scans %}
+
+                    {% set raw_decision = scan.final_decision or "" %}
+                    {% set decision = "ACCEPT" if raw_decision in ["GO", "ACCEPT"] else raw_decision %}
+                    {% set status_class = decision if decision in ["ACCEPT", "FLAG", "BLOCK"] else "UNKNOWN" %}
+
+                    <tr>
+                        <td class="filename">
+                            {{ scan.filename or "Unknown file" }}
+                        </td>
+
+                        <td>#{{ scan.user_id }}</td>
+
+                        <td>{{ scan.media_type or "N/A" }}</td>
+
+                        <td>
+                            {{ "%.2f"|format((scan.file_size or 0) / 1024) }} KB
+                        </td>
+
+                        <td>
+                            <span class="status {{ status_class }}">
+                                {{ decision if decision else "UNKNOWN" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ scan.created_at.strftime('%d %b %Y, %I:%M %p') if scan.created_at else 'N/A' }}
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No user uploads available yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- DECISION GUIDE -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>Verification Decision Guide</h2>
+        </div>
+
+        <div class="decision-guide">
+
+            <div class="guide-item">
+                <h3 class="guide-accept">● ACCEPT</h3>
+                <p>
+                    No known rights risk was detected by the implemented checks.
+                    This does not guarantee legal clearance.
+                </p>
+            </div>
+
+            <div class="guide-item">
+                <h3 class="guide-flag">● FLAG</h3>
+                <p>
+                    Potential risk detected, such as a logo, trademark text,
+                    similar content or incomplete analysis.
+                </p>
+            </div>
+
+            <div class="guide-item">
+                <h3 class="guide-block">● BLOCK</h3>
+                <p>
+                    An exact file match was found in the protected-material
+                    registry.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- OWNER MANAGEMENT -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>Owner Management</h2>
+        </div>
+
+        <div class="quick-links">
+
+            <a href="{{ url_for('owner.submissions') }}" class="quick-link">
+                <h3>All Media Submissions</h3>
+                <p>View all users' uploaded media and verification decisions.</p>
+            </a>
+
+            <a href="{{ url_for('owner.users') }}" class="quick-link">
+                <h3>User Management</h3>
+                <p>View registered users and their scan activity.</p>
+            </a>
+
+            <a href="{{ url_for('owner.protected_materials') }}" class="quick-link">
+                <h3>Protected Material Registry</h3>
+                <p>Register and manage protected media fingerprints.</p>
+            </a>
+
+            <a href="{{ url_for('owner.trademarks') }}" class="quick-link">
+                <h3>Trademark Registry</h3>
+                <p>Manage registered brand names and trademark terms.</p>
+            </a>
+
+        </div>
+
+        <p class="note">
+            Owner Dashboard displays scan decisions generated by the existing
+            verification engine. User-uploaded media is not automatically
+            added to the AI training dataset.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    ProvenanceGate · Owner Monitoring Console
+</footer>
+
+</body>
+</html>

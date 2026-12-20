@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | ProvenanceGate</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #090909;
+            color: #f5f5f5;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        nav {
+            height: 75px;
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #292929;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #e34b4b;
+        }
+
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 13px;
+            margin-left: 22px;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 50px auto;
+            padding: 0 25px;
+        }
+
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .summary {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 11px;
+            padding: 23px;
+            margin-bottom: 25px;
+        }
+
+        .summary p {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .summary h2 {
+            font-size: 30px;
+        }
+
+        .table-card {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .table-card h2 {
+            font-size: 18px;
+            margin-bottom: 22px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px 12px;
+            text-align: left;
+            border-bottom: 1px solid #292929;
+            font-size: 13px;
+        }
+
+        th {
+            color: #999;
+            font-weight: 500;
+        }
+
+        td {
+            color: #ddd;
+        }
+
+        .role {
+            color: #e9b34e;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .email {
+            color: #eee;
+        }
+
+        .empty {
+            text-align: center;
+            color: #888;
+            padding: 35px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #e76a6a;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .header h1 {
+                font-size: 29px;
+            }
+
+            .table-card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Provenance<span>Gate</span></div>
+
+    <div>
+        <a href="{{ url_for('owner.dashboard') }}">Owner Dashboard</a>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="header">
+        <h1>User Management</h1>
+        <p>View registered accounts and their media verification activity.</p>
+    </div>
+
+    <section class="summary">
+        <p>Total Registered Accounts</p>
+        <h2>{{ user_data|length }}</h2>
+    </section>
+
+    <section class="table-card">
+
+        <h2>Registered Users</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Email Address</th>
+                        <th>Role</th>
+                        <th>Registered Date</th>
+                        <th>Total Scans</th>
+                        <th>GO</th>
+                        <th>FLAG</th>
+                        <th>BLOCK</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in user_data %}
+
+                    <tr>
+                        <td>#{{ item.user.id }}</td>
+
+                        <td class="email">
+                            {{ item.user.email }}
+                        </td>
+
+                        <td class="role">
+                            {{ item.user.role|upper }}
+                        </td>
+
+                        <td>
+                            {{ item.user.created_at.strftime('%d %b %Y') if item.user.created_at else 'N/A' }}
+                        </td>
+
+                        <td>{{ item.total_scans }}</td>
+
+                        <td>{{ item.go_count }}</td>
+
+                        <td>{{ item.flag_count }}</td>
+
+                        <td>{{ item.block_count }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8" class="empty">
+                            No registered users found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <a class="back" href="{{ url_for('owner.dashboard') }}">
+        ← Back to Owner Dashboard
+    </a>
+
+</main>
+
+</body>
+</html>

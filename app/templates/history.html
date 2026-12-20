@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History | ProvenanceGate</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #09090b;
+            color: #f4f4f5;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #ff4d5a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a1a1aa;
+            margin-bottom: 25px;
+        }
+
+        .top-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            background: #e11d2e;
+            color: white;
+        }
+
+        .btn.secondary {
+            background: #27272a;
+        }
+
+        .table-container {
+            background: #141416;
+            border: 1px solid #2a2a2e;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #2a2a2e;
+        }
+
+        th {
+            color: #ff4d5a;
+            background: #1c1c20;
+        }
+
+        td {
+            color: #e4e4e7;
+        }
+
+        .decision {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .accept, .go {
+            background: #14532d;
+            color: #86efac;
+        }
+
+        .flag {
+            background: #713f12;
+            color: #fde68a;
+        }
+
+        .block {
+            background: #7f1d1d;
+            color: #fecaca;
+        }
+
+        .view-link {
+            color: #ff4d5a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty {
+            padding: 35px;
+            text-align: center;
+            color: #a1a1aa;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+
+            .top-buttons {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Scan History</h1>
+    <p class="subtitle">View all your previous media scans.</p>
+
+    <div class="top-buttons">
+        <a href="{{ url_for('dashboard.index') }}" class="btn secondary">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('analysis.scan') }}" class="btn">
+            + New Media Scan
+        </a>
+    </div>
+
+    <div class="table-container">
+
+        {% if scans %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Media Type</th>
+                    <th>Decision</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for scan in scans %}
+                {% set decision = scan.final_decision or "UNKNOWN" %}
+
+                <tr>
+                    <td>{{ scan.filename or "Unknown file" }}</td>
+                    <td>{{ scan.media_type or "Media" }}</td>
+
+                    <td>
+                        <span class="decision {{ decision|lower }}">
+                            {% if decision == "GO" %}
+                                ACCEPT
+                            {% else %}
+                                {{ decision }}
+                            {% endif %}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ scan.created_at.strftime('%d-%m-%Y %I:%M %p') if scan.created_at else "N/A" }}
+                    </td>
+
+                    <td>
+                        <a class="view-link"
+                           href="{{ url_for('analysis.result', scan_id=scan.id) }}">
+                            View Result
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <div class="empty">
+            <h3>No scan history available</h3>
+            <p>Your previous scans will appear here.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+</div>
+</body>
+</html>

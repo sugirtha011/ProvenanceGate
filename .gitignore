@@ -1,0 +1,8 @@
+.env
+venv/
+__pycache__/
+*.pyc
+instance/
+uploads/
+test_logo.jpg.png
+yolov8n.pt

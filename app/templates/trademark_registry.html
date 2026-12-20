@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trademark Registry | ProvenanceGate</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #09090b;
+            color: #f5f5f5;
+        }
+
+        .navbar {
+            background: #141416;
+            border-bottom: 1px solid #2a2a2e;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            color: #ff4d5a;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #d4d4d8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #ff4d5a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #a1a1aa;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: #141416;
+            border: 1px solid #2a2a2e;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #d4d4d8;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: #09090b;
+            border: 1px solid #3f3f46;
+            border-radius: 7px;
+            padding: 12px;
+            color: white;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #e11d2e;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .help-text {
+            color: #a1a1aa;
+            font-size: 12px;
+        }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            background: #e11d2e;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #c91525;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #2a2a2e;
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        th {
+            color: #ff4d5a;
+            background: #1b1b1e;
+        }
+
+        td {
+            color: #d4d4d8;
+        }
+
+        .demo {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .verified {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            color: #a1a1aa;
+            padding: 25px;
+        }
+
+        .flash-message {
+            padding: 13px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            background: #252528;
+            border: 1px solid #3f3f46;
+            color: #ffffff;
+        }
+
+        @media(max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width, .submit-btn {
+                grid-column: 1;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand">ProvenanceGate</div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('owner.dashboard') }}">Owner Dashboard</a>
+            <a href="{{ url_for('owner.users') }}">Users</a>
+            <a href="{{ url_for('owner.submissions') }}">Submissions</a>
+            <a href="{{ url_for('owner.protected_materials') }}">Protected Materials</a>
+            <a href="{{ url_for('owner.trademarks') }}">Trademark Registry</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="page-header">
+            <h1>Trademark Registry</h1>
+            <p>
+                Register protected brand names, registered terms and
+                categories for automated trademark screening.
+            </p>
+        </div>
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- REGISTRATION FORM -->
+
+        <section class="card">
+
+            <h2>Register New Trademark</h2>
+
+            <form method="POST"
+                  action="{{ url_for('owner.trademarks') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="label">Brand Name *</label>
+
+                        <input
+                            type="text"
+                            id="label"
+                            name="label"
+                            placeholder="Example: Nike"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+
+                        <input
+                            type="text"
+                            id="category"
+                            name="category"
+                            placeholder="Example: Sportswear"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="registered_terms">
+                            Registered Terms *
+                        </label>
+
+                        <textarea
+                            id="registered_terms"
+                            name="registered_terms"
+                            placeholder="Example: NIKE, JUST DO IT"
+                            required
+                        ></textarea>
+
+                        <span class="help-text">
+                            Separate multiple terms using commas.
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reference_status">
+                            Reference Status
+                        </label>
+
+                        <select
+                            id="reference_status"
+                            name="reference_status"
+                        >
+                            <option value="DEMO">DEMO</option>
+                            <option value="VERIFIED">VERIFIED</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Description</label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            placeholder="Enter trademark reference details..."
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Register Trademark
+                    </button>
+
+                </div>
+            </form>
+
+        </section>
+
+        <!-- TRADEMARK TABLE -->
+
+        <section class="card">
+
+            <h2>Registered Trademarks</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Brand Name</th>
+                            <th>Registered Terms</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Description</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for trademark in trademarks %}
+
+                        <tr>
+                            <td>
+                                <strong>{{ trademark.label }}</strong>
+                            </td>
+
+                            <td>
+                                {{ trademark.registered_terms or "—" }}
+                            </td>
+
+                            <td>
+                                {{ trademark.category or "—" }}
+                            </td>
+
+                            <td>
+                                {% if trademark.reference_status == "VERIFIED" %}
+                                    <span class="verified">VERIFIED</span>
+                                {% else %}
+                                    <span class="demo">DEMO</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ trademark.description or "—" }}
+                            </td>
+
+                            <td>
+                                {% if trademark.created_at %}
+                                    {{ trademark.created_at.strftime("%d-%m-%Y") }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="empty">
+                                No trademarks registered yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
